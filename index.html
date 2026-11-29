@@ -3,456 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurelia Grand — Luxury Resort, Banquets &amp; Hotel PMS</title>
-  <meta name="description" content="Direct-booking luxury hotel website + Front Desk Room Rack, Banquet Event Manager, and Guest Billing PMS." />
+  <title>DineFlow Pro — Hotel Table QR Ordering, Kitchen KDS &amp; Manager Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Concierge & Mode Switcher Strip -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span>Direct Reservation Privilege &bull; Save up to 20% vs. Travel Portals</span>
-      <div class="mode-switch">
-        <button class="mode-btn active" data-mode="guestMode">Guest Booking Site</button>
-        <button class="mode-btn" data-mode="pmsMode">Hotel Manager PMS</button>
+  <!-- Top Application Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+        </div>
+        <div>
+          <strong data-hotel-name>Hotel Royal Courtyard</strong>
+          <span class="sub">Table QR Ordering &bull; Kitchen KDS &bull; Manager POS</span>
+        </div>
       </div>
+
+      <nav class="role-tabs" role="tablist">
+        <button class="role-tab active" data-view="guestView">1. Table QR Menu</button>
+        <button class="role-tab" data-view="kitchenView">2. Kitchen Dashboard <span class="count-pill" id="kitchenBadge">0</span></button>
+        <button class="role-tab" data-view="managerView">3. Manager Dashboard</button>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <!-- ================= MODE 1: GUEST DIRECT-BOOKING WEBSITE ================= -->
-  <div id="guestMode" class="app-mode active">
-    <header class="navbar" id="navbar">
-      <div class="container nav-inner">
-        <a href="#hero" class="brand">
-          <span class="brand-mark" id="brandMark">A</span>
-          <div class="brand-text">
-            <span class="brand-name" data-brand-name>Aurelia Grand</span>
-            <span class="brand-sub">Resort &amp; Imperial Banquets</span>
-          </div>
-        </a>
-
-        <nav class="nav-links" id="navLinks">
-          <a href="#rooms">Suites &amp; Villas</a>
-          <a href="#banquet">Weddings &amp; Banquets</a>
-          <a href="#calculator">Package Estimator</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#reviews">Reviews</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button class="btn btn-gold" onclick="openBookingModal('VIP Direct Reservation')">Reserve Direct</button>
-          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <div class="hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <span>4.9 / 5 Guest Rating &bull; <strong id="heroLiveAvail">12</strong> Rooms Ready for Direct Check-In</span>
-        </div>
-        <h1>
-          <span class="hero-kicker">Welcome to <span data-brand-name>Aurelia Grand</span></span>
-          Sanctuary of Quiet Luxury &amp; Grand Celebrations
-        </h1>
-        <p class="hero-subtitle">
-          Private plunge-pool villas, serene garden suites, and a 1,200-guest pillarless banquet lawn. Book directly with our desk for guaranteed best tariffs and instant WhatsApp confirmation.
-        </p>
-
-        <form class="quick-book-bar" id="quickBookForm">
-          <div class="qb-field">
-            <label for="qbType">Experience</label>
-            <select id="qbType" required>
-              <option value="Deluxe Garden Suite">Deluxe Garden Suite</option>
-              <option value="Royal Poolside Villa">Royal Poolside Villa</option>
-              <option value="Presidential Family Suite">Presidential Family Suite</option>
-              <option value="Grand Wedding / Banquet Lawn">Grand Wedding / Banquet Lawn</option>
-            </select>
-          </div>
-          <div class="qb-field">
-            <label for="qbCheckin">Check-in / Event Date</label>
-            <input type="date" id="qbCheckin" required />
-          </div>
-          <div class="qb-field">
-            <label for="qbGuests">Guests</label>
-            <select id="qbGuests">
-              <option value="2 Adults">2 Adults</option>
-              <option value="4 Adults">4 Adults</option>
-              <option value="Family (6+)">Family (6+)</option>
-              <option value="150–300 Event Guests">150–300 Event Guests</option>
-              <option value="500+ Grand Wedding">500+ Grand Wedding</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-gold btn-lg">Check Availability &rarr;</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Benefits Strip -->
-    <section class="benefits-strip">
-      <div class="container benefits-grid">
-        <div class="benefit-item">
-          <div class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <div><strong>Best Rate Guaranteed</strong><p>Up to 20% lower than OTAs</p></div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-          <div><strong>Instant WhatsApp Desk</strong><p>Confirmed in under 2 minutes</p></div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-          <div><strong>Complimentary Perks</strong><p>Breakfast &amp; early check-in</p></div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <div><strong>Zero Middleman Fee</strong><p>Pay via UPI, Card, or at check-in</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Rooms & Suites -->
-    <section class="section" id="rooms">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Private Sanctuaries</span>
-          <h2>Signature Suites &amp; Pool Villas</h2>
-          <p>Thoughtfully crafted spaces blending warm natural stone, bespoke teak furnishings, and panoramic courtyard views.</p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80');">
-              <span class="price-tag">&#8377;5,499 <small>/ night</small></span>
+  <main class="container main-wrap">
+    <!-- ================= VIEW 1: TABLE QR GUEST MENU ================= -->
+    <section class="view active" id="guestView">
+      <div class="guest-layout">
+        <div class="menu-area">
+          <div class="table-banner">
+            <div>
+              <span class="eyebrow">Scanned Table QR &bull; Live Kitchen Sync</span>
+              <h2>Ordering for <span id="activeTableLabel">Table 04</span></h2>
+              <p>Browse menu, customize dishes, and pay directly via UPI or at the counter.</p>
             </div>
-            <div class="card-body">
-              <h3>Deluxe Garden Suite</h3>
-              <p class="card-meta">420 sq.ft &bull; King Bed &bull; Private Balcony</p>
-              <p>Sunlit interiors overlooking manicured lawns with artisanal coffee bar, smart TV, and rain shower.</p>
-              <button class="btn btn-outline btn-block" onclick="openBookingModal('Deluxe Garden Suite (₹5,499/night)')">Reserve on WhatsApp</button>
-            </div>
-          </article>
-
-          <article class="card featured">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80');">
-              <span class="badge-popular">Signature Choice</span>
-              <span class="price-tag">&#8377;8,999 <small>/ night</small></span>
-            </div>
-            <div class="card-body">
-              <h3>Royal Poolside Villa</h3>
-              <p class="card-meta">750 sq.ft &bull; Plunge Pool &bull; Breakfast Included</p>
-              <p>Private heated deck, outdoor cabana lounge, and curated evening turndown service for total privacy.</p>
-              <button class="btn btn-gold btn-block" onclick="openBookingModal('Royal Poolside Villa (₹8,999/night)')">Reserve on WhatsApp</button>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80');">
-              <span class="price-tag">&#8377;12,500 <small>/ night</small></span>
-            </div>
-            <div class="card-body">
-              <h3>Presidential Family Suite</h3>
-              <p class="card-meta">1,100 sq.ft &bull; 2 Bedrooms &bull; Living Lounge</p>
-              <p>Designed for families and VIP wedding hosts with separate dining salon and dedicated butler care.</p>
-              <button class="btn btn-outline btn-block" onclick="openBookingModal('Presidential Family Suite (₹12,500/night)')">Reserve on WhatsApp</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Banquet & Wedding Lawn Section -->
-    <section class="section section-dark" id="banquet">
-      <div class="container banquet-grid">
-        <div class="banquet-content">
-          <span class="eyebrow">Weddings &amp; Grand Events</span>
-          <h2>The Imperial Lawn &amp; Crystal Banquet</h2>
-          <p>
-            Celebrate milestone weddings, sangeet evenings, and executive summits in an architectural setting with in-house gourmet catering and 45+ luxury guest rooms on-site.
-          </p>
-
-          <div class="stats-row">
-            <div class="stat-box"><strong>1,200+</strong><span>Lawn Guests</span></div>
-            <div class="stat-box"><strong>450+</strong><span>Pillarless Hall</span></div>
-            <div class="stat-box"><strong>120 Cars</strong><span>Valet Parking</span></div>
-          </div>
-
-          <ul class="feature-list">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Bespoke Vegetarian &amp; Multi-Cuisine Catering Menus</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Dedicated Bridal Suite, Live Stage &amp; Acoustic Lighting</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Exclusive Block-Booking Rates for Wedding Guests</li>
-          </ul>
-
-          <div class="cta-group">
-            <button class="btn btn-gold btn-lg" onclick="openBookingModal('Wedding / Banquet Venue Tour')">Schedule Private Tour</button>
-            <a href="#calculator" class="btn btn-outline-light btn-lg">Estimate Event Cost</a>
-          </div>
-        </div>
-
-        <div class="banquet-visual">
-          <div class="visual-frame">
-            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="Grand Banquet Hall" />
-            <div class="visual-caption">
-              <span>2026–27 Wedding Dates Open</span>
-              <strong>Limited Prime Muhurat Slots Left</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Package Estimator -->
-    <section class="section section-tint" id="calculator">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Instant Transparency</span>
-          <h2>Stay &amp; Event Package Estimator</h2>
-          <p>Select your occasion and guest count to get an instant ballpark estimate and lock direct rates.</p>
-        </div>
-
-        <div class="estimator-card">
-          <div class="estimator-controls">
-            <div class="est-group">
-              <label>Select Occasion</label>
-              <div class="pill-group" id="estTypeGroup">
-                <button type="button" class="pill active" data-type="stay" data-base="5499">Room / Villa Stay</button>
-                <button type="button" class="pill" data-type="banquet" data-base="1400">Banquet / Wedding</button>
-                <button type="button" class="pill" data-type="corporate" data-base="1800">Corporate Offsite</button>
-              </div>
-            </div>
-            <div class="est-group">
-              <label for="estCount"><span id="estCountLabel">Number of Nights</span>: <strong id="estCountVal">2</strong></label>
-              <input type="range" id="estCount" min="1" max="10" value="2" />
-            </div>
-            <div class="est-group">
-              <label for="estTier">Experience Tier</label>
-              <select id="estTier">
-                <option value="1">Classic Luxury (Standard Inclusions)</option>
-                <option value="1.35">Royal Signature (All Meals + Perks)</option>
-                <option value="1.7">Grand Imperial (Custom Decor + VIP Butler)</option>
+            <div class="table-picker">
+              <label for="tableSelect">Switch Table</label>
+              <select id="tableSelect">
+                <option value="1">Table 01 (Family)</option>
+                <option value="2">Table 02 (Garden)</option>
+                <option value="3">Table 03 (Booth)</option>
+                <option value="4" selected>Table 04 (Family)</option>
+                <option value="5">Table 05 (Rooftop)</option>
+                <option value="6">Table 06 (VIP)</option>
+                <option value="7">Table 07 (Window)</option>
+                <option value="8">Table 08 (Lounge)</option>
               </select>
             </div>
           </div>
 
-          <div class="estimator-result">
-            <span class="eyebrow">Estimated Direct Tariff</span>
-            <div class="est-price" id="estPrice">&#8377;10,998</div>
-            <p class="est-note" id="estNote">Includes complimentary breakfast &amp; zero OTA commission.</p>
-            <button type="button" class="btn btn-gold btn-block btn-lg" id="estLockBtn">Lock This Estimate on WhatsApp &rarr;</button>
+          <!-- Live Order Status Tracker for This Table -->
+          <div class="guest-tracker" id="guestTracker" style="display:none;"></div>
+
+          <!-- Search + Filters -->
+          <div class="menu-toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="menuSearch" placeholder="Search paneer, biryani, naan, drinks..." />
+            </div>
+            <div class="cat-pills" id="catPills">
+              <button class="cat-pill active" data-cat="all">All</button>
+              <button class="cat-pill" data-cat="starters">Starters</button>
+              <button class="cat-pill" data-cat="mains">Main Course</button>
+              <button class="cat-pill" data-cat="breads">Breads &amp; Rice</button>
+              <button class="cat-pill" data-cat="drinks">Drinks &amp; Dessert</button>
+            </div>
           </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
         </div>
+
+        <!-- Cart & Checkout -->
+        <aside class="cart-panel">
+          <div class="cart-header">
+            <div>
+              <h3>Table <span id="cartTableNum">04</span> Tray</h3>
+              <span class="cart-sub">Direct to Kitchen Display</span>
+            </div>
+            <span class="badge-live"><span class="pulse-dot"></span> Live</span>
+          </div>
+
+          <div class="cart-items" id="cartItems">
+            <div class="empty-cart"><p>Your tray is empty</p><span>Tap <strong>+ Add</strong> on any dish to order.</span></div>
+          </div>
+
+          <div class="cart-note">
+            <label for="orderNote">Cooking Instructions</label>
+            <input type="text" id="orderNote" placeholder="e.g., Less spicy, serve starters first" />
+          </div>
+
+          <div class="payment-choice">
+            <label>Payment Option</label>
+            <div class="pay-options">
+              <label class="pay-opt"><input type="radio" name="payMode" value="UPI Paid" checked /><span>UPI / GPay Now</span></label>
+              <label class="pay-opt"><input type="radio" name="payMode" value="Pay at Counter" /><span>Pay at Counter</span></label>
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="sum-row"><span>Subtotal</span><strong id="subTotal">&#8377;0</strong></div>
+            <div class="sum-row"><span>GST (5%)</span><strong id="gstTotal">&#8377;0</strong></div>
+            <div class="sum-row total"><span>Grand Total</span><strong id="grandTotal">&#8377;0</strong></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="placeOrderBtn" disabled>Place Order for Table &rarr;</button>
+          <p class="toast-msg" id="orderToast"></p>
+        </aside>
       </div>
     </section>
 
-    <!-- Gallery -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Visual Tour</span>
-          <h2>Inside <span data-brand-name>Aurelia Grand</span></h2>
-          <p>Click any photograph to view in full screen.</p>
+    <!-- ================= VIEW 2: KITCHEN DASHBOARD (KDS) ================= -->
+    <section class="view" id="kitchenView">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">Live Kitchen Display System (KDS)</span>
+          <h2>Table-Wise Incoming Orders</h2>
         </div>
-        <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">All Spaces</button>
-          <button class="filter-btn" data-filter="rooms">Suites &amp; Villas</button>
-          <button class="filter-btn" data-filter="banquet">Banquet &amp; Lawns</button>
-          <button class="filter-btn" data-filter="dining">Pool &amp; Dining</button>
-        </div>
-        <div class="gallery-grid" id="galleryGrid">
-          <div class="gallery-item" data-cat="rooms" data-src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85" data-caption="Presidential Suite Bedroom"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=80" alt="Presidential Suite" /><div class="gallery-overlay"><span>Presidential Suite</span></div></div>
-          <div class="gallery-item" data-cat="banquet" data-src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85" data-caption="Evening Wedding Reception Lawn"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80" alt="Wedding Lawn" /><div class="gallery-overlay"><span>Imperial Wedding Lawn</span></div></div>
-          <div class="gallery-item" data-cat="dining" data-src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" data-caption="Infinity Pool"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80" alt="Infinity Pool" /><div class="gallery-overlay"><span>Courtyard Pool</span></div></div>
-          <div class="gallery-item" data-cat="dining" data-src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" data-caption="Saffron Fine Dining"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Fine Dining" /><div class="gallery-overlay"><span>Saffron Fine Dining</span></div></div>
-          <div class="gallery-item" data-cat="banquet" data-src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85" data-caption="Crystal Banquet Hall"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="Banquet Hall" /><div class="gallery-overlay"><span>Crystal Banquet Hall</span></div></div>
-          <div class="gallery-item" data-cat="rooms" data-src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85" data-caption="Royal Poolside Villa"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80" alt="Poolside Villa" /><div class="gallery-overlay"><span>Royal Poolside Villa</span></div></div>
+        <div class="top-btns">
+          <button class="btn btn-outline" id="seedDemoBtn">+ Simulate Rush Orders</button>
         </div>
       </div>
+
+      <div class="kds-stats">
+        <div class="kds-stat"><span>Pending KOTs</span><strong id="kdsPendingCount">0</strong></div>
+        <div class="kds-stat"><span>Preparing Now</span><strong id="kdsPrepCount">0</strong></div>
+        <div class="kds-stat"><span>Ready to Serve</span><strong id="kdsReadyCount">0</strong></div>
+      </div>
+
+      <div class="kds-grid" id="kdsGrid"></div>
     </section>
 
-    <!-- Reviews -->
-    <section class="section section-tint" id="reviews">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Guest Voices</span>
-          <h2>Trusted by 2,500+ Families &amp; Hosts</h2>
+    <!-- ================= VIEW 3: MANAGER DASHBOARD ================= -->
+    <section class="view" id="managerView">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">Manager Control Center</span>
+          <h2>Tables, Billing, Menu &amp; QR Codes</h2>
         </div>
-        <div class="reviews-grid">
-          <div class="review-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Booked directly on WhatsApp and saved ₹4,500 compared to booking portals. Spotless villa and unforgettable hospitality."</p><strong>Rohan &amp; Meera Sharma</strong><span>Weekend Villa Stay</span></div>
-          <div class="review-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Hosted my sister's wedding for 600 guests at the Imperial Lawn. Decor, catering, and guest rooms were completely seamless."</p><strong>Vikram Malhotra</strong><span>Destination Wedding Host</span></div>
-          <div class="review-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Serene ambience, 2-minute check-in, and extraordinary breakfast spread. Finest boutique property in the region."</p><strong>Ananya Verma</strong><span>Family Retreat</span></div>
+        <div class="top-btns">
+          <button class="btn btn-outline" id="exportSalesBtn">Export Sales CSV</button>
+          <button class="btn btn-outline" id="resetDemoBtn">Reset Demo</button>
         </div>
       </div>
-    </section>
 
-    <footer class="footer">
-      <div class="container footer-grid">
-        <div>
-          <div class="brand footer-brand">
-            <span class="brand-mark" id="footerBrandMark">A</span>
-            <div class="brand-text"><span class="brand-name" data-brand-name>Aurelia Grand</span><span class="brand-sub">Resort &amp; Imperial Banquets</span></div>
+      <div class="kpi-grid">
+        <div class="kpi-card highlight"><span>Today's Revenue</span><strong id="kpiRevenue">&#8377;0</strong></div>
+        <div class="kpi-card"><span>Occupied Tables</span><strong id="kpiActiveTables">0 / 8</strong></div>
+        <div class="kpi-card"><span>Active Kitchen Orders</span><strong id="kpiKitchen">0</strong></div>
+        <div class="kpi-card"><span>UPI Paid Orders</span><strong id="kpiPaid">0</strong></div>
+      </div>
+
+      <!-- Manager Sub-Tabs -->
+      <div class="mgr-tabs">
+        <button class="mgr-tab active" data-mgr="mgrFloor">Live Table Billing (1–8)</button>
+        <button class="mgr-tab" data-mgr="mgrMenu">Menu &amp; Stock Control</button>
+        <button class="mgr-tab" data-mgr="mgrQrs">Printable Table QR Codes</button>
+      </div>
+
+      <!-- Sub 1: Floor & Billing -->
+      <div class="mgr-panel active" id="mgrFloor">
+        <div class="tables-grid" id="tablesGrid"></div>
+      </div>
+
+      <!-- Sub 2: Menu & Stock Manager -->
+      <div class="mgr-panel" id="mgrMenu">
+        <div class="card-surface">
+          <div class="section-top" style="margin-bottom:14px;">
+            <h3>Add New Dish or Toggle Stock</h3>
           </div>
-          <p class="footer-desc">Direct-booking website + integrated Front Desk PMS built to convert visitors into zero-commission reservations.</p>
-        </div>
-        <div>
-          <h4>Explore</h4>
-          <ul><li><a href="#rooms">Suites &amp; Villas</a></li><li><a href="#banquet">Weddings &amp; Banquets</a></li><li><a href="#calculator">Package Estimator</a></li><li><a href="#gallery">Visual Gallery</a></li></ul>
-        </div>
-        <div>
-          <h4>Direct Concierge</h4>
-          <p>WhatsApp / Call: <a href="tel:+919794356050">+91 97943 56050</a></p>
-          <p>Email: <a href="mailto:jdsvm.praveen.8757@gmail.com">jdsvm.praveen.8757@gmail.com</a></p>
-        </div>
-      </div>
-      <div class="footer-bottom">&copy; 2026 <span data-brand-name>Aurelia Grand</span>. Designed by Praveen Singh.</div>
-    </footer>
-
-    <button class="whatsapp-float" onclick="openBookingModal('WhatsApp Concierge Inquiry')">&#128172; Book Direct</button>
-  </div>
-
-  <!-- ================= MODE 2: HOTEL & BANQUET MANAGER PMS ================= -->
-  <div id="pmsMode" class="app-mode pms-wrap">
-    <div class="container">
-      <div class="pms-head">
-        <div>
-          <span class="eyebrow">Front Desk &amp; Operations Suite</span>
-          <h2><span data-brand-name>Aurelia Grand</span> — Manager PMS</h2>
-        </div>
-        <div class="pms-head-actions">
-          <button class="btn btn-outline btn-sm" id="exportHotelCsvBtn">Export Guest CSV</button>
-          <button class="btn btn-gold btn-sm" onclick="openWalkinModal()">+ Walk-In Check-In</button>
-        </div>
-      </div>
-
-      <!-- PMS KPIs -->
-      <div class="pms-kpis">
-        <div class="pms-kpi dark"><span>Today's Room + Banquet Revenue</span><strong id="pmsRev">&#8377;0</strong></div>
-        <div class="pms-kpi"><span>Occupied Rooms</span><strong id="pmsOcc">0 / 12</strong></div>
-        <div class="pms-kpi"><span>Available Now</span><strong id="pmsAvail">0</strong></div>
-        <div class="pms-kpi alert"><span>Housekeeping Pending</span><strong id="pmsDirty">0</strong></div>
-      </div>
-
-      <!-- PMS Sub-Tabs -->
-      <div class="pms-tabs">
-        <button class="pms-tab active" data-pmstab="pmsRoomsTab">1. Live Room Rack (101–112)</button>
-        <button class="pms-tab" data-pmstab="pmsBanquetTab">2. Banquet &amp; Event Bookings</button>
-        <button class="pms-tab" data-pmstab="pmsServiceTab">3. Room Service &amp; Orders</button>
-      </div>
-
-      <!-- PMS Tab 1: Room Rack -->
-      <div class="pms-panel active" id="pmsRoomsTab">
-        <div class="pms-legend">
-          <span><i class="dot avail"></i> Available</span>
-          <span><i class="dot occ"></i> Occupied</span>
-          <span><i class="dot dirty"></i> Housekeeping</span>
-        </div>
-        <div class="room-rack-grid" id="roomRackGrid"></div>
-      </div>
-
-      <!-- PMS Tab 2: Banquet Bookings -->
-      <div class="pms-panel" id="pmsBanquetTab">
-        <div class="pms-card">
-          <div class="pms-head" style="margin-bottom:14px;">
-            <h3>Upcoming Wedding &amp; Banquet Events</h3>
-            <button class="btn btn-gold btn-sm" onclick="openBanquetModal()">+ New Banquet Booking</button>
-          </div>
+          <form id="addDishForm" class="add-dish-form">
+            <input type="text" id="newDishName" placeholder="Dish Name (e.g., Shahi Paneer)" required />
+            <select id="newDishCat">
+              <option value="starters">Starters</option>
+              <option value="mains">Main Course</option>
+              <option value="breads">Breads &amp; Rice</option>
+              <option value="drinks">Drinks &amp; Dessert</option>
+            </select>
+            <input type="number" id="newDishPrice" placeholder="Price ₹" required />
+            <button type="submit" class="btn btn-primary">+ Add Dish</button>
+          </form>
           <div class="table-wrap">
-            <table class="pms-table">
-              <thead><tr><th>Event Date</th><th>Host &amp; Occasion</th><th>Venue</th><th>Guests</th><th>Total / Advance</th><th>Balance Due</th></tr></thead>
-              <tbody id="banquetTableBody"></tbody>
+            <table class="data-table">
+              <thead><tr><th>Dish Name</th><th>Category</th><th>Price</th><th>Availability</th></tr></thead>
+              <tbody id="mgrMenuBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- PMS Tab 3: Room Service -->
-      <div class="pms-panel" id="pmsServiceTab">
-        <div class="pms-card">
-          <h3>Active In-Room Dining &amp; Housekeeping Requests</h3>
-          <div class="service-list" id="serviceList"></div>
+      <!-- Sub 3: Printable Table QRs -->
+      <div class="mgr-panel" id="mgrQrs">
+        <div class="section-top" style="margin-bottom:14px;">
+          <p style="color:#64748b;font-size:0.88rem;">Print and place on each table. Scanning automatically opens the menu for that table number.</p>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">Print All QR Standees</button>
         </div>
+        <div class="qr-grid" id="qrGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- UPI Payment Modal -->
+  <div class="modal-backdrop" id="upiModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('upiModal')">&times;</button>
+      <span class="eyebrow">Instant Table Checkout</span>
+      <h3>Scan &amp; Pay <span id="upiAmountLabel">&#8377;0</span></h3>
+      <p class="modal-sub">Direct UPI payment — zero middleman commission.</p>
+      <div class="upi-qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=hotel@upi" alt="UPI QR" />
+        <span>GPay &bull; PhonePe &bull; Paytm &bull; BHIM</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="confirmUpiBtn">Simulate Payment Success &amp; Send Order &rarr;</button>
+    </div>
+  </div>
+
+  <!-- GST Bill Modal -->
+  <div class="modal-backdrop" id="billModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('billModal')">&times;</button>
+      <span class="eyebrow">GST Tax Invoice</span>
+      <h3 id="billTitle">Table 04 Bill</h3>
+      <div id="billBody" class="bill-body"></div>
+      <div class="bill-actions">
+        <button class="btn btn-outline" onclick="window.print()">Print Bill</button>
+        <button class="btn btn-primary" id="billSettleBtn">Mark Paid &amp; Clear Table</button>
       </div>
     </div>
-  </div>
-
-  <!-- Guest Direct Booking Modal -->
-  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
-      <span class="eyebrow">Direct Reservation Desk</span>
-      <h3>Confirm on WhatsApp</h3>
-      <p class="modal-sub">Instant response with best direct tariff — zero middleman fees.</p>
-      <form id="modalBookingForm">
-        <div class="form-group"><label for="guestName">Full Name</label><input type="text" id="guestName" placeholder="e.g., Rahul Verma" required /></div>
-        <div class="form-group"><label for="guestPhone">Phone / WhatsApp Number</label><input type="tel" id="guestPhone" placeholder="+91 98XXXXXXXX" required /></div>
-        <div class="form-row">
-          <div class="form-group"><label for="modalDate">Preferred Date</label><input type="date" id="modalDate" required /></div>
-          <div class="form-group"><label for="modalGuests">Guests</label><input type="text" id="modalGuests" value="2 Adults" required /></div>
-        </div>
-        <div class="form-group"><label for="modalPackage">Selected Experience</label><input type="text" id="modalPackage" readonly /></div>
-        <button type="submit" class="btn btn-gold btn-block btn-lg">Send Inquiry on WhatsApp &rarr;</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Walk-In Check-In Modal -->
-  <div class="modal-backdrop" id="walkinModal" aria-hidden="true">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('walkinModal')">&times;</button>
-      <h3>Walk-In Guest Check-In</h3>
-      <p class="modal-sub">Assign available room and record advance payment.</p>
-      <form id="walkinForm">
-        <div class="form-group"><label for="wiRoom">Select Available Room</label><select id="wiRoom"></select></div>
-        <div class="form-group"><label for="wiName">Guest Name</label><input type="text" id="wiName" placeholder="e.g., Sandeep Gupta" required /></div>
-        <div class="form-row">
-          <div class="form-group"><label for="wiPhone">Phone</label><input type="tel" id="wiPhone" placeholder="98XXXXXXXX" required /></div>
-          <div class="form-group"><label for="wiNights">Nights</label><input type="number" id="wiNights" min="1" value="2" required /></div>
-        </div>
-        <button type="submit" class="btn btn-gold btn-block">Check-In Guest Now</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Room Action & GST Bill Modal -->
-  <div class="modal-backdrop" id="roomActionModal" aria-hidden="true">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('roomActionModal')">&times;</button>
-      <div id="roomActionBody"></div>
-    </div>
-  </div>
-
-  <!-- Banquet Booking Modal -->
-  <div class="modal-backdrop" id="banquetModal" aria-hidden="true">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('banquetModal')">&times;</button>
-      <h3>New Banquet / Wedding Booking</h3>
-      <form id="banquetForm">
-        <div class="form-group"><label for="bqHost">Host Name &amp; Occasion</label><input type="text" id="bqHost" placeholder="e.g., Tiwari Family Wedding" required /></div>
-        <div class="form-row">
-          <div class="form-group"><label for="bqDate">Event Date</label><input type="date" id="bqDate" required /></div>
-          <div class="form-group"><label for="bqGuests">Guests</label><input type="number" id="bqGuests" value="400" required /></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label for="bqTotal">Total Package (&#8377;)</label><input type="number" id="bqTotal" value="350000" required /></div>
-          <div class="form-group"><label for="bqAdv">Advance Paid (&#8377;)</label><input type="number" id="bqAdv" value="100000" required /></div>
-        </div>
-        <button type="submit" class="btn btn-gold btn-block">Save Banquet Booking</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
-    <p id="lightboxCaption"></p>
   </div>
 
   <script src="script.js"></script>
